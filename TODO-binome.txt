@@ -44,9 +44,9 @@ Miangola
 Sandria
 [ x] Faire la fonction "le bungalow est-il libre ?" avec UNE requête SQL (pas de boucle PHP)
 [ x] Ne compter que les réservations confirmées + les périodes de fermeture
-[ ] Partir le 14 et arriver le 14, ce n'est pas un conflit
-[ ] Créer la route POST /devis qui affiche les erreurs ou "demande acceptable"
-[ ] Répondre aux questions 1 et 2 dans NOTES.md
+[ x] Partir le 14 et arriver le 14, ce n'est pas un conflit
+[ x] Créer la route POST /devis qui affiche les erreurs ou "demande acceptable"
+[ x] Répondre aux questions 1 et 2 dans NOTES.md
 
 Ensemble à la fin
 [ ] Fusionner dans main, refaire les 15 tests de l'énoncé (date du jour : 2026-12-18)
@@ -64,14 +64,14 @@ Miangola
 [ ] Séjour minimum et "occupé" : contrôlés seulement si la demande est valide, et affichés ensemble si les deux
 
 Sandria
-[ ] Compter les séjours terminés d'un client avec son email (en ignorant majuscules et espaces autour)
-[ ] Remise longue durée : 10 % dès 7 nuits, 15 % dès 14 nuits
-[ ] Remise fidélité : 5 % dès 2 séjours, 8 % dès 5 (sauf en haute saison)
-[ ] On garde seulement la plus grosse remise
-[ ] Taxe : 2 000 Ar par adulte et par nuit, 7 nuits max
-[ ] Acompte : 30 % du net arrondi au millier au-dessus, ou tout le net si l'arrivée est dans moins de 7 jours
-[ ] Afficher le devis complet + le détail nuit par nuit
-[ ] Répondre aux questions 3 et 4
+[ x] Compter les séjours terminés d'un client avec son email (en ignorant majuscules et espaces autour)
+[ x] Remise longue durée : 10 % dès 7 nuits, 15 % dès 14 nuits
+[ x] Remise fidélité : 5 % dès 2 séjours, 8 % dès 5 (sauf en haute saison)
+[ x] On garde seulement la plus grosse remise
+[ x] Taxe : 2 000 Ar par adulte et par nuit, 7 nuits max
+[ x] Acompte : 30 % du net arrondi au millier au-dessus, ou tout le net si l'arrivée est dans moins de 7 jours
+[ x] Afficher le devis complet + le détail nuit par nuit
+[ x] Répondre aux questions 3 et 4
 
 Ensemble à la fin
 [ ] Fusionner, vérifier les devis A à H de l'énoncé
