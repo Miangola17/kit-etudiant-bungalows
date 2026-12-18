@@ -22,7 +22,18 @@ final class Reservation
      */
     public static function reserver(PDO $db, array $demande, string $jour): int
     {
-        $db->exec('BEGIN IMMEDIATE');
+        try {
+            $db->exec('BEGIN IMMEDIATE');
+        } catch (\PDOException $e) {
+            $codeSqlite = (int) ($e->errorInfo[1] ?? 0);
+            if ($codeSqlite === 5 || $codeSqlite === 6) {
+                throw new ReservationRefusee(
+                    ['Une autre reservation est en cours. Reessayez.'],
+                    $e
+                );
+            }
+            throw $e;
+        }
         $transactionOuverte = true;
 
         try {

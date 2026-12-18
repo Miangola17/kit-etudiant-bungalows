@@ -95,9 +95,9 @@ Sandria – Réservation
 [ x] Tout faire dans une transaction BEGIN IMMEDIATE, avec COMMIT ou ROLLBACK dans tous les cas
 [ x] Enregistrer le net, la taxe et l'acompte (compté comme versé) + afficher un message de confirmation
 [ x] Réserver 2 fois la même chose → la 2e est refusée
-[ ] Écrire concurrence.php : montrer qu'avec 2 connexions, sans verrou ça fait une double réservation, et avec le verrou non
-[ ] Créer la réservation Vanille du 10 au 15 août 2027 et prévenir Miangola (elle sert à ses tests)
-[ ] Répondre à la question 7
+[ x] Écrire concurrence.php : montrer qu'avec 2 connexions, sans verrou ça fait une double réservation, et avec le verrou non
+[x ] Créer la réservation Vanille du 10 au 15 août 2027 et prévenir Miangola (créée : réservation n° 13; notification à transmettre)
+[ x] Répondre à la question 7
 
 Ensemble à la fin
 [ ] Fusionner, refaire tous les tests du niveau 3

@@ -26,7 +26,7 @@ final class Disponibilite
                  WHERE id_bungalow = :id_bungalow 
                  AND statut = :statut 
                  AND arrivee < :depart 
-                 AND depart >= :arrivee';
+                 AND depart > :arrivee';
         
         $params = [
             ':id_bungalow' => $idBungalow,

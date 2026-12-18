@@ -37,6 +37,7 @@ Classes creees dans `src/` et role de chacune (une ligne par classe).
 
 4. La taxe c'est 2 000 Ar par adulte et par nuit, mais maximum 7 nuits. Dans l'exemple F, il y a 14 nuits et 2 adultes, donc 2 * 2000 * 7 = 28 000 Ar. Les 7 nuits au-dela de 7 ne sont pas comptees pour la taxe. 
 
+7. Sans verrou : A verifie la disponibilite et voit « libre »; B fait la meme verification et voit aussi « libre »; A insere; B insere; deux reservations se chevauchent. Avec BEGIN IMMEDIATE : A prend le verrou d'ecriture avant de verifier; B ne peut pas commencer sa transaction et SQLite la refuse avec SQLITE_BUSY; A insere puis fait COMMIT; si B retente, son controle voit la reservation confirmee et la refuse. Ainsi, une seule reservation est enregistree.
 
 ## Bogue le plus instructif
 
