@@ -32,12 +32,12 @@ A la fin de chaque niveau, relisez le code de votre binome et notez ici une rema
 |---|---|---|---|
 | 1 | 6a47c05 | Code bien structure avec separation des methodes. Le calcul de capacite avec intdiv est correct. |  |
 | 2 | 89e057f, ed906bd | Arrondi au millier sans float avec intdiv. Une demande invalide s'arrete avant les controles de sejour minimal et d'occupation; les deux refus sont cumules si necessaire. Cas A/F et durees minimales verifies. | |
-| 3 | | | |
+| 3 | 806c3ed, 326c8f0, 2dcf5fd | La table des penalites distingue bien les cas hors haute saison et en haute saison. L'annulation conserve la reservation en statut ANNULEE, et les reponses aux questions 5 et 6 concordent avec les seuils testes. | Aucune correction demandee |
 
 ## Etiquettes de fin de niveau posees par moi
 
 | Niveau | Etiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` | fa9abb0|
+| 2 | `niveau-2` | f996c10|
+| 3 | `niveau-3` |ae84acb |

@@ -34,4 +34,4 @@ Copiez ce modele sous le nom `journal-ia-ETU` suivi de **votre** numero, par exe
 ## Declaration
 
 - [x] Ce journal est complet : tous les usages de l'IA qui ont influence mon travail y figurent.
-- [ ] Je peux expliquer l'ensemble du code livre.
+- [x] Je peux expliquer l'ensemble du code livre.
