@@ -49,4 +49,14 @@ final class Validation
 
         return $erreurs;
     }
+
+    public static function verifierSejourMinimal(string $arrivee, string $depart): array
+    {
+        $minimum = Tarif::sejourMinimal($arrivee, $depart);
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        if ($nuits < $minimum) {
+            return ['Séjour trop court : ' . $minimum . ' nuits minimum pour ces dates (' . $nuits . ' demandées).'];
+        }
+        return [];
+    }
 }
