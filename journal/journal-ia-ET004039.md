@@ -19,8 +19,8 @@ Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par e
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
 | 0 | *(exemple)* 11h10 | Assistant X, modèle Y | Condition de chevauchement de deux périodes | Modifiée | `<=` remplacé par `<` après le tableau à la main | Tableau de l'énoncé : 4 cas sur 4 | `a1b2c3d` |
-| 1 | 11h30 | Claude Code, Claude Opus 5.5 | Refuser le 30 février et `2027-2-5` | Gardée | Lecture stricte avec `Dates::lire` | 30 février : refus seul | `326c8f0` |
-| 2 | | | | | | | |
+| 1 | 11h30 | Claude | Refuser le 30 février et `2027-2-5` | Gardée | Lecture stricte avec `Dates::lire` | 30 février : refus seul | `326c8f0` |
+| 2 | 13h35 | Claude | Controler sejour minimal et occupe seulement si la demande est valide | Gardee | `return` si `verifier` trouve une erreur, sinon les 2 refus dans la meme liste | Ylang 14 → 16/07/2027 occupe : 2 refus ensemble | `f89448d` |
 | 3 | | | | | | | |
 
 ## Bilan personnel (trois à cinq lignes)
