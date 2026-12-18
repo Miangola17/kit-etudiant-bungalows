@@ -70,7 +70,7 @@ Sandria
 [ x] On garde seulement la plus grosse remise
 [ x] Taxe : 2 000 Ar par adulte et par nuit, 7 nuits max
 [ x] Acompte : 30 % du net arrondi au millier au-dessus, ou tout le net si l'arrivée est dans moins de 7 jours
-[ ] Afficher le devis complet + le détail nuit par nuit
+[ x] Afficher le devis complet + le détail nuit par nuit
 [ x] Répondre aux questions 3 et 4
 
 Ensemble à la fin
