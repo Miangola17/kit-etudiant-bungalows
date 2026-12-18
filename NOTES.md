@@ -1,7 +1,7 @@
 # Notes du binôme
 
-**Binôme :** Prénom NOM (A) et Prénom NOM (B)
-**Groupe / classe :**
+**Binôme :** Miangola RANDRIAMIADANA (A) et Sandria TODISOA (B)
+**Groupe / classe :** A L3
 
 ## Répartition du travail
 
