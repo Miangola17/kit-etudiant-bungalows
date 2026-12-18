@@ -6,6 +6,8 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Annulation;
 use Bungalows\Base;
 use Bungalows\Devis;
+use Bungalows\Reservation;
+use Bungalows\ReservationRefusee;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -59,6 +61,7 @@ Flight::route('POST /devis', function () {
 
     if (empty($erreurs)) {
         $devis = Devis::calculer($db, $bungalow, $demande, $jour);
+        $devis['reservable'] = true;
         page([
             'saisie' => $demande,
             'resultat' => $devis,
@@ -69,6 +72,25 @@ Flight::route('POST /devis', function () {
             'resultat' => ['erreurs' => $erreurs],
         ]);
     }
+});
+
+Flight::route('POST /reserver', function () {
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    try {
+        $id = Reservation::reserver(Base::ouvrir(), $demande, $jour);
+    } catch (ReservationRefusee $e) {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => $e->erreurs],
+        ]);
+        return;
+    }
+
+    page([
+        'message' => ['type' => 'ok', 'texte' => 'Réservation n° ' . $id . ' confirmée.'],
+    ]);
 });
 
 Flight::route('POST /annuler/@id', function (string $id) {
