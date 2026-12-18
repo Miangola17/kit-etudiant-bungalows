@@ -18,32 +18,41 @@ final class Reservation
      * @param array $demande Donnees de la demande
      * @param string $jour Date du jour
      * @return int Identifiant de la reservation creee
-     * @throws \Exception Si la reservation est refusee
+     * @throws ReservationRefusee Si la reservation est refusee
      */
     public static function reserver(PDO $db, array $demande, string $jour): int
     {
-        // Demarrer une transaction avec verrou immediat
-        $db->beginTransaction();
+        try {
+            $db->exec('BEGIN IMMEDIATE');
+        } catch (\PDOException $e) {
+            $codeSqlite = (int) ($e->errorInfo[1] ?? 0);
+            if ($codeSqlite === 5 || $codeSqlite === 6) {
+                throw new ReservationRefusee(
+                    ['Une autre reservation est en cours. Reessayez.'],
+                    $e
+                );
+            }
+            throw $e;
+        }
+        $transactionOuverte = true;
 
         try {
-            // Recuperer le bungalow
             $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
             $stmt->execute([':id' => $demande['id_bungalow']]);
             $bungalow = $stmt->fetch();
 
-            if ($bungalow === false) {
-                throw new \Exception('Bungalow inexistant');
+            $erreurs = Validation::refus(
+                $db,
+                $bungalow === false ? null : $bungalow,
+                $demande,
+                $jour
+            );
+            if ($erreurs !== []) {
+                throw new ReservationRefusee($erreurs);
             }
 
-            // Verifier la disponibilite
-            if (!Disponibilite::estLibre($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
-                throw new \Exception('Bungalow occupe sur cette periode');
-            }
-
-            // Calculer le devis
             $devis = Devis::calculer($db, $bungalow, $demande, $jour);
 
-            // Inserer la reservation
             $sql = 'INSERT INTO reservation 
                     (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, 
                      statut, net, taxe, verse, cree_le) 
@@ -69,14 +78,14 @@ final class Reservation
 
             $idReservation = (int) $db->lastInsertId();
 
-            // Valider la transaction
-            $db->commit();
+            $db->exec('COMMIT');
+            $transactionOuverte = false;
 
             return $idReservation;
-
-        } catch (\Exception $e) {
-            // Annuler la transaction en cas d'erreur
-            $db->rollBack();
+        } catch (\Throwable $e) {
+            if ($transactionOuverte) {
+                $db->exec('ROLLBACK');
+            }
             throw $e;
         }
     }

@@ -91,23 +91,23 @@ Miangola – Annulation
 [ ] Répondre aux questions 5 et 6
 
 Sandria – Réservation
-[ ] Créer la route POST /reserver : elle refait tous les contrôles et le devis, puis enregistre
-[ ] Tout faire dans une transaction BEGIN IMMEDIATE, avec COMMIT ou ROLLBACK dans tous les cas
-[ ] Enregistrer le net, la taxe et l'acompte (compté comme versé) + afficher un message de confirmation
-[ ] Réserver 2 fois la même chose → la 2e est refusée
-[ ] Écrire concurrence.php : montrer qu'avec 2 connexions, sans verrou ça fait une double réservation, et avec le verrou non
-[ ] Créer la réservation Vanille du 10 au 15 août 2027 et prévenir Miangola (elle sert à ses tests)
-[ ] Répondre à la question 7
+[ x] Créer la route POST /reserver : elle refait tous les contrôles et le devis, puis enregistre
+[ x] Tout faire dans une transaction BEGIN IMMEDIATE, avec COMMIT ou ROLLBACK dans tous les cas
+[ x] Enregistrer le net, la taxe et l'acompte (compté comme versé) + afficher un message de confirmation
+[ x] Réserver 2 fois la même chose → la 2e est refusée
+[ x] Écrire concurrence.php : montrer qu'avec 2 connexions, sans verrou ça fait une double réservation, et avec le verrou non
+[x ] Créer la réservation Vanille du 10 au 15 août 2027 et prévenir Miangola (créée : réservation n° 13; notification à transmettre)
+[ x] Répondre à la question 7
 
 Ensemble à la fin
 [ ] Fusionner, refaire tous les tests du niveau 3
-[ ] Tester aussi : recréer une réservation après son annulation (acceptée)
-[ ] Tester aussi : un séjour annulé ou futur ne compte pas pour la fidélité
+[x] Tester aussi : recréer une réservation après son annulation (acceptée)
+[x] Tester aussi : un séjour annulé ou futur ne compte pas pour la fidélité
 [ ] Relecture croisée, étiquette niveau-3
 
 === Bonus (si on a le temps) ===
 
-[ ] Miangola : trouver la prochaine date libre pour un bungalow
+[x] Miangola : trouver la prochaine date libre pour un bungalow
 [ ] Sandria : le déclencheur SQL qui bloque les chevauchements (bonus-declencheur.sql), le montrer avec 2 INSERT directs
 [ ] Ensemble : répondre à la question bonus (le déclencheur rend-il BEGIN IMMEDIATE inutile ?)
 

@@ -5,7 +5,11 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Annulation;
 use Bungalows\Base;
+use Bungalows\Dates;
 use Bungalows\Devis;
+use Bungalows\Reservation;
+use Bungalows\ReservationRefusee;
+use Bungalows\Recherche;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -59,6 +63,7 @@ Flight::route('POST /devis', function () {
 
     if (empty($erreurs)) {
         $devis = Devis::calculer($db, $bungalow, $demande, $jour);
+        $devis['reservable'] = true;
         page([
             'saisie' => $demande,
             'resultat' => $devis,
@@ -71,6 +76,25 @@ Flight::route('POST /devis', function () {
     }
 });
 
+Flight::route('POST /reserver', function () {
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    try {
+        $id = Reservation::reserver(Base::ouvrir(), $demande, $jour);
+    } catch (ReservationRefusee $e) {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => $e->erreurs],
+        ]);
+        return;
+    }
+
+    page([
+        'message' => ['type' => 'ok', 'texte' => 'Réservation n° ' . $id . ' confirmée.'],
+    ]);
+});
+
 Flight::route('POST /annuler/@id', function (string $id) {
     $r = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());
     $ar = fn (int $n) => number_format($n, 0, ',', ' ') . ' Ar';
@@ -78,6 +102,21 @@ Flight::route('POST /annuler/@id', function (string $id) {
         ? ['type' => 'ok', 'texte' => 'Réservation n° ' . $id . ' annulée. Pénalité ' . $r['pourcentage'] . ' % : '
             . $ar($r['penalite']) . ', remboursement : ' . $ar($r['remboursement']) . ', reste dû : ' . $ar($r['reste_du']) . '.']
         : ['type' => 'erreur', 'texte' => $r['erreur']]]);
+});
+
+Flight::route('POST /libre', function () {
+    $d = Flight::request()->data;
+    $id = (int) $d->id_bungalow;
+    $nuits = (int) $d->nuits;
+    $debut = (string) $d->debut;
+    if (Dates::lire($debut) === null || $nuits < 1 || $nuits > Validation::NUITS_MAX) {
+        page(['message' => ['type' => 'erreur', 'texte' => 'Recherche impossible : date de début ou nombre de nuits (1 à ' . Validation::NUITS_MAX . ') invalide.']]);
+        return;
+    }
+    $arrivee = Recherche::prochaineArrivee(Base::ouvrir(), $id, $nuits, $debut);
+    page(['message' => ['type' => 'ok', 'texte' => $arrivee === null
+        ? 'Prochaine arrivée libre pour ' . $nuits . ' nuits à partir du ' . $debut . ' : aucune (horizon d\'un an).'
+        : 'Prochaine arrivée libre pour ' . $nuits . ' nuits à partir du ' . $debut . ' : ' . $arrivee . ' (départ ' . Dates::ajouter($arrivee, $nuits) . ').']]);
 });
 
 Flight::start();
