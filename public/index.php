@@ -5,6 +5,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Annulation;
 use Bungalows\Base;
+use Bungalows\Devis;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -57,9 +58,10 @@ Flight::route('POST /devis', function () {
     $erreurs = Validation::refus($db, $bungalow === false ? null : $bungalow, $demande, $jour);
 
     if (empty($erreurs)) {
+        $devis = Devis::calculer($db, $bungalow, $demande, $jour);
         page([
             'saisie' => $demande,
-            'message' => ['type' => 'ok', 'texte' => 'Demande acceptable'],
+            'resultat' => $devis,
         ]);
     } else {
         page([
