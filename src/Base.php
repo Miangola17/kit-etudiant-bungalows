@@ -5,12 +5,10 @@ namespace Bungalows;
 
 use PDO;
 
-/** Connexion SQLite fournie aux étudiants. */
 final class Base
 {
     private const RACINE = __DIR__ . '/..';
 
-    /** Base de l'application (fichier data/bungalows.sqlite), créée avec les données de démonstration au premier appel. */
     public static function ouvrir(): PDO
     {
         $chemin = self::RACINE . '/data/bungalows.sqlite';
@@ -23,7 +21,6 @@ final class Base
         return $db;
     }
 
-    /** Base vide en mémoire, avec le schéma seulement : sert aux tests. */
     public static function enMemoire(): PDO
     {
         $db = self::connexion('sqlite::memory:');

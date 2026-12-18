@@ -28,6 +28,6 @@ final class Argent
      */
     public static function arrondiMillierSup(int $valeur): int
     {
-        return (int) (ceil($valeur / 1000) * 1000);
+        return intdiv($valeur + 999, 1000) * 1000;
     }
 }

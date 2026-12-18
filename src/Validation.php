@@ -10,60 +10,74 @@ use PDO;
  */
 final class Validation
 {
-    /**
-     * Verifie une demande de sejour et retourne la liste des erreurs.
-     *
-     * @param array $bungalow Donnees du bungalow (id, nom, capacite, prix_base)
-     * @param array $demande Donnees de la demande (arrivee, depart, adultes, enfants)
-     * @param string $jour Date du jour
-     * @return array Liste des messages d'erreur
-     */
-    public static function verifier(array $bungalow, array $demande, string $jour): array
+    public const NUITS_MAX = 30;
+
+    public static function verifier(?array $bungalow, array $demande, string $jour): array
     {
-        $erreurs = [];
+        if ($bungalow === null) {
+            return ['Ce bungalow n\'existe pas.'];
+        }
 
-        $arrivee = $demande['arrivee'];
-        $depart = $demande['depart'];
-        $adultes = $demande['adultes'];
-        $enfants = $demande['enfants'];
+        $arrivee = (string) ($demande['arrivee'] ?? '');
+        $depart = (string) ($demande['depart'] ?? '');
+        $adultes = (int) ($demande['adultes'] ?? 0);
+        $enfants = (int) ($demande['enfants'] ?? 0);
 
-        // R1 : Les dates doivent etre de vraies dates au format AAAA-MM-JJ
         if (Dates::lire($arrivee) === null) {
-            $erreurs[] = "La date d'arrivee n'est pas une date valide (format AAAA-MM-JJ requis)";
-            return $erreurs; // Si date invalide, on affiche seulement cette erreur
+            return ["La date d'arrivée n'est pas une date valide (format AAAA-MM-JJ requis)"];
         }
         if (Dates::lire($depart) === null) {
-            $erreurs[] = "La date de depart n'est pas une date valide (format AAAA-MM-JJ requis)";
+            return ["La date de départ n'est pas une date valide (format AAAA-MM-JJ requis)"];
+        }
+
+        $erreurs = [];
+        if ($arrivee < $jour) {
+            $erreurs[] = "La date d'arrivée ne peut pas être dans le passé";
+        }
+
+        $nbNuits = Dates::ecartJours($arrivee, $depart);
+        if ($nbNuits <= 0) {
+            $erreurs[] = 'La date de départ doit être après la date d’arrivée';
+        } elseif ($nbNuits > self::NUITS_MAX) {
+            $erreurs[] = 'Un séjour ne peut pas dépasser ' . self::NUITS_MAX . ' nuits';
+        }
+
+        if ($adultes < 1) {
+            $erreurs[] = 'Il faut au moins un adulte';
+        }
+        if ($enfants < 0) {
+            $erreurs[] = 'Le nombre d’enfants ne peut pas être négatif';
+        }
+
+        $placesOccupees = $adultes + intdiv(max(0, $enfants) + 1, 2);
+        if ($placesOccupees > (int) $bungalow['capacite']) {
+            $erreurs[] = 'Capacité dépassée : ' . $placesOccupees . ' places pour ' . $bungalow['capacite'] . ' disponibles';
+        }
+
+        return $erreurs;
+    }
+
+    public static function verifierSejourMinimal(string $arrivee, string $depart): array
+    {
+        $minimum = Tarif::sejourMinimal($arrivee, $depart);
+        $nuits = Dates::ecartJours($arrivee, $depart);
+        if ($nuits < $minimum) {
+            return ['Séjour trop court : ' . $minimum . ' nuits minimum pour ces dates (' . $nuits . ' demandées).'];
+        }
+        return [];
+    }
+
+    public static function refus(PDO $db, ?array $bungalow, array $demande, string $jour): array
+    {
+        $erreurs = self::verifier($bungalow, $demande, $jour);
+        if ($erreurs) {
             return $erreurs;
         }
 
-        // R1 : L'arrivee ne doit pas etre dans le passe (aujourd'hui c'est ok)
-        if (Dates::ecartJours($arrivee, $jour) < 0) {
-            $erreurs[] = "La date d'arrivee ne peut pas etre dans le passe";
+        $erreurs = self::verifierSejourMinimal($demande['arrivee'], $demande['depart']);
+        if (!Disponibilite::estLibre($db, (int) $bungalow['id'], $demande['arrivee'], $demande['depart'])) {
+            $erreurs[] = 'Bungalow occupé à ces dates.';
         }
-
-        // R1 : Le depart doit etre strictement apres l'arrivee
-        if (Dates::ecartJours($arrivee, $depart) <= 0) {
-            $erreurs[] = "La date de depart doit etre apres la date d'arrivee";
-        }
-
-        // R1 : 30 nuits maximum
-        $nbNuits = count(Dates::nuits($arrivee, $depart));
-        if ($nbNuits > 30) {
-            $erreurs[] = "Un sejour ne peut pas depasser 30 nuits";
-        }
-
-        // R1 : Au moins un adulte
-        if ($adultes < 1) {
-            $erreurs[] = "Il faut au moins un adulte";
-        }
-
-        // R3 : Capacite : adultes + enfants/2 (arrondi au-dessus) <= places du bungalow
-        $placesOccupees = $adultes + (int) ceil($enfants / 2);
-        if ($placesOccupees > $bungalow['capacite']) {
-            $erreurs[] = "Capacite depassee : $placesOccupees places pour {$bungalow['capacite']} disponibles";
-        }
-
         return $erreurs;
     }
 }
