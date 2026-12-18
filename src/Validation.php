@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+use PDO;
+
 final class Validation
 {
     public const NUITS_MAX = 30;
@@ -58,5 +60,19 @@ final class Validation
             return ['Séjour trop court : ' . $minimum . ' nuits minimum pour ces dates (' . $nuits . ' demandées).'];
         }
         return [];
+    }
+
+    public static function refus(PDO $db, ?array $bungalow, array $demande, string $jour): array
+    {
+        $erreurs = self::verifier($bungalow, $demande, $jour);
+        if ($erreurs) {
+            return $erreurs;
+        }
+
+        $erreurs = self::verifierSejourMinimal($demande['arrivee'], $demande['depart']);
+        if (!Disponibilite::estLibre($db, (int) $bungalow['id'], $demande['arrivee'], $demande['depart'])) {
+            $erreurs[] = 'Bungalow occupé à ces dates.';
+        }
+        return $erreurs;
     }
 }
