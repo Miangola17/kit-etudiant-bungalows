@@ -30,14 +30,14 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | `c4f0d0c` | Tarif.php et Argent.php écrits en double (ce sont mes fichiers) ; arrondi au millier avec ceil() donc float | |
-| 2 | | | |
-| 3 | | | |
+| 1 | `c4f0d0c` | Tarif.php et Argent.php écrits en double (ce sont mes fichiers) ; arrondi au millier avec ceil() donc float | `17b5606` |
+| 2 | `f996c10` | Exemple E : remise vide affichée « aucune », il manque « (haute saison) » pour la distinguer d'une absence de remise | |
+| 3 | `fa9abb0` | `Reservation::reserver` : `beginTransaction()` au lieu de `BEGIN IMMEDIATE`, et route `/reserver` pas encore ajoutée | |
 
 ## Étiquettes de fin de niveau posées par moi
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau1` | `6a47c05` |
+| 2 | `niveau2` | `4c610d5` |
+| 3 | `niveau3` | `4693813` |
