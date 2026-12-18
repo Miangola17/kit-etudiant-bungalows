@@ -9,4 +9,9 @@ final class Argent
     {
         return intdiv($valeur * $pourcentage + 50, 100);
     }
+
+    public static function arrondiMillierSup(int $valeur): int
+    {
+        return intdiv($valeur + 999, 1000) * 1000;
+    }
 }

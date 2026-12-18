@@ -18,10 +18,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18/12 11h45 | 1, 2, 3 | Écriture des fonctions convenues avec Sandria | `326c8f0` | Annulation Rakoto au 03/01/2027 : penalite 136 800, remb. 200 ; Vanille ven. 5/02 = 216 000 | Saison comparee sur « MM-JJ » pour passer le 31/12 |
 | 2 | | | | | | |
 | 3 | | | | | | |
 
+    
 ## Relectures croisées
 
 À la fin de chaque niveau, relisez le code de votre binôme et notez ici une remarque.
