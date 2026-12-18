@@ -101,13 +101,13 @@ Sandria – Réservation
 
 Ensemble à la fin
 [ ] Fusionner, refaire tous les tests du niveau 3
-[x] Tester aussi : recréer une réservation après son annulation (acceptée)
-[x] Tester aussi : un séjour annulé ou futur ne compte pas pour la fidélité
+[ ] Tester aussi : recréer une réservation après son annulation (acceptée)
+[ ] Tester aussi : un séjour annulé ou futur ne compte pas pour la fidélité
 [ ] Relecture croisée, étiquette niveau-3
 
 === Bonus (si on a le temps) ===
 
-[x] Miangola : trouver la prochaine date libre pour un bungalow
+[ ] Miangola : trouver la prochaine date libre pour un bungalow
 [ ] Sandria : le déclencheur SQL qui bloque les chevauchements (bonus-declencheur.sql), le montrer avec 2 INSERT directs
 [ ] Ensemble : répondre à la question bonus (le déclencheur rend-il BEGIN IMMEDIATE inutile ?)
 
