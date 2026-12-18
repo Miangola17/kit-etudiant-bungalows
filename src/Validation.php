@@ -5,6 +5,9 @@ namespace Bungalows;
 
 use PDO;
 
+/**
+ * Validation d'une demande de sejour.
+ */
 final class Validation
 {
     public const NUITS_MAX = 30;
@@ -17,36 +20,38 @@ final class Validation
 
         $arrivee = (string) ($demande['arrivee'] ?? '');
         $depart = (string) ($demande['depart'] ?? '');
+        $adultes = (int) ($demande['adultes'] ?? 0);
+        $enfants = (int) ($demande['enfants'] ?? 0);
 
-        if (Dates::lire($arrivee) === null || Dates::lire($depart) === null) {
-            return ['Date invalide : les dates doivent être de vraies dates au format AAAA-MM-JJ.'];
+        if (Dates::lire($arrivee) === null) {
+            return ["La date d'arrivée n'est pas une date valide (format AAAA-MM-JJ requis)"];
+        }
+        if (Dates::lire($depart) === null) {
+            return ["La date de départ n'est pas une date valide (format AAAA-MM-JJ requis)"];
         }
 
         $erreurs = [];
-
         if ($arrivee < $jour) {
-            $erreurs[] = 'L\'arrivée ne peut pas être dans le passé.';
+            $erreurs[] = "La date d'arrivée ne peut pas être dans le passé";
         }
 
-        $nuits = Dates::ecartJours($arrivee, $depart);
-        if ($nuits <= 0) {
-            $erreurs[] = 'Le départ doit être après l\'arrivée.';
-        } elseif ($nuits > self::NUITS_MAX) {
-            $erreurs[] = 'Un séjour dure ' . self::NUITS_MAX . ' nuits au plus (' . $nuits . ' demandées).';
+        $nbNuits = Dates::ecartJours($arrivee, $depart);
+        if ($nbNuits <= 0) {
+            $erreurs[] = 'La date de départ doit être après la date d’arrivée';
+        } elseif ($nbNuits > self::NUITS_MAX) {
+            $erreurs[] = 'Un séjour ne peut pas dépasser ' . self::NUITS_MAX . ' nuits';
         }
 
-        $adultes = (int) ($demande['adultes'] ?? 0);
-        $enfants = (int) ($demande['enfants'] ?? 0);
         if ($adultes < 1) {
-            $erreurs[] = 'Il faut au moins un adulte.';
+            $erreurs[] = 'Il faut au moins un adulte';
         }
         if ($enfants < 0) {
-            $erreurs[] = 'Le nombre d\'enfants ne peut pas être négatif.';
+            $erreurs[] = 'Le nombre d’enfants ne peut pas être négatif';
         }
 
-        $places = $adultes + intdiv(max(0, $enfants) + 1, 2);
-        if ($places > (int) $bungalow['capacite']) {
-            $erreurs[] = 'Capacité dépassée : ' . $places . ' places pour ' . $bungalow['capacite'] . '.';
+        $placesOccupees = $adultes + intdiv(max(0, $enfants) + 1, 2);
+        if ($placesOccupees > (int) $bungalow['capacite']) {
+            $erreurs[] = 'Capacité dépassée : ' . $placesOccupees . ' places pour ' . $bungalow['capacite'] . ' disponibles';
         }
 
         return $erreurs;
