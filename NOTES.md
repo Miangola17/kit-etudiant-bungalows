@@ -19,7 +19,14 @@ Classes creees dans `src/` et role de chacune (une ligne par classe).
 
 | N° | Exigence | Cas limite | Decision prise | Comment verifie |
 |---|---|---|---|---|
-| 1 | | | | |
+| 1 | R1 dates valides | `2027-02-30` ou `2027-2-5` | Refus « Date invalide » seul, sans les autres erreurs (`Dates::lire` strict) | Formulaire : seul ce message s'affiche |
+| 2 | R2 chevauchement | Ylang 16 → 18/01/2027, Rasoa part le 16 | Accepte : le jour du depart n'est pas une nuit (`depart > :arrivee`) | Jeu d'essai du niveau 1 : accepte |
+| 3 | R5 haute saison | Sejour qui passe le 31/12 (exemple H, 28/12 → 03/01) | Saison comparee sur « MM-JJ », donc 31/12 et 01/01 sont en haute saison | Exemple H : sous-total 1 728 000 |
+| 4 | R7 sejour minimal | 20 → 24/12 : le 24 est le jour du depart, pas une nuit | Accepte ; 24 → 27/12 refuse (5 nuits minimum) | Exemples « Sejour minimal » du sujet |
+| 5 | R3 capacite | 3 enfants | Un enfant = une demi-place arrondie au-dessus : 3 enfants = 2 places | Vanille 2 adultes + 5 enfants : refus capacite |
+| 6 | R12 acompte | Arrivee dans moins de 7 jours (exemple G) | Le net entier est demande, pas 30 % | Exemple G : acompte 2 340 000 |
+| 7 | R14 annulation | Arrivee le 14/07 ou le 15/07, annulee 13 jours avant | Seule la nuit d'arrivee decide : 30 % le 14, 70 % le 15 (seuils doubles) | Annulation avec la date du jour changee |
+| 8 | R13 annulation | Sejour deja termine ou deja annule | Annulation refusee, la ligne n'est pas modifiee | Bouton « Annuler » sur la reservation n° 1 au 18/12/2026 |
 
 ## Table de decision de l'annulation
 
