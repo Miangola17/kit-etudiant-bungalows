@@ -7,9 +7,9 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Validation de la demande R1, R3, R4 (`Validation::verifier`) | Disponibilité R2 (`Disponibilite::estLibre`), route `POST /devis`, questions 1 et 2 |
+| 2 | Saisons, week-end, prix des nuits, séjour minimal R5 à R7 (`Tarif`, `Argent`), ordre des refus | Remises, taxe, acompte R8 à R12 (`Clients`, `Devis`), questions 3 et 4 |
+| 3 | Annulation R13, R14 (`Annulation`, route `POST /annuler/@id`), table des pénalités, questions 5 et 6 | Réservation sûre R9, R15 (`Reservation`, route `POST /reserver`, `concurrence.php`), question 7 |
 
 ## Architecture choisie
 
