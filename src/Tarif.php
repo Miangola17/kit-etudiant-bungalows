@@ -3,24 +3,50 @@ declare(strict_types=1);
 
 namespace Bungalows;
 
+/**
+ * Calcul des tarifs selon la saison et le week-end.
+ */
 final class Tarif
 {
     public static function coefSaison(string $nuit): int
     {
-        $md = substr($nuit, 5);
-
-        if (($md >= '07-15' && $md <= '09-15') || $md >= '12-15' || $md <= '01-05') {
+        if (self::estHauteSaison($nuit)) {
             return 150;
         }
-        if (($md >= '05-01' && $md <= '07-14') || ($md >= '09-16' && $md <= '11-30')) {
-            return 120;
-        }
-        return 100;
+        return self::estSaisonMoyenne($nuit) ? 120 : 100;
     }
 
+    /**
+     * Determine si une nuit est en haute saison.
+     * Haute saison : 15 juillet au 15 septembre, et 15 decembre au 5 janvier.
+     */
     public static function estHauteSaison(string $nuit): bool
     {
-        return self::coefSaison($nuit) === 150;
+        $mois = (int) substr($nuit, 5, 2);
+        $jour = (int) substr($nuit, 8, 2);
+
+        return ($mois === 7 && $jour >= 15)
+            || $mois === 8
+            || ($mois === 9 && $jour <= 15)
+            || ($mois === 12 && $jour >= 15)
+            || ($mois === 1 && $jour <= 5);
+    }
+
+    /**
+     * Determine si une nuit est en saison moyenne.
+     * Saison moyenne : 1er mai au 14 juillet, et 16 septembre au 30 novembre.
+     */
+    public static function estSaisonMoyenne(string $nuit): bool
+    {
+        $mois = (int) substr($nuit, 5, 2);
+        $jour = (int) substr($nuit, 8, 2);
+
+        return $mois === 5
+            || $mois === 6
+            || ($mois === 7 && $jour <= 14)
+            || ($mois === 9 && $jour >= 16)
+            || $mois === 10
+            || $mois === 11;
     }
 
     public static function estWeekEnd(string $nuit): bool
@@ -48,8 +74,8 @@ final class Tarif
     {
         $minimum = 1;
         foreach (Dates::nuits($arrivee, $depart) as $nuit) {
-            $md = substr($nuit, 5);
-            if ($md >= '12-24' || $md <= '01-01') {
+            $moisJour = substr($nuit, 5);
+            if ($moisJour >= '12-24' || $moisJour <= '01-01') {
                 return 5;
             }
             if (self::estHauteSaison($nuit)) {

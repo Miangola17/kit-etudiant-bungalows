@@ -5,6 +5,8 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Annulation;
 use Bungalows\Base;
+use Bungalows\Devis;
+use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -42,6 +44,32 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+
+// Route POST /devis - Niveau 1 : validation et disponibilité
+Flight::route('POST /devis', function () {
+    $db = Base::ouvrir();
+    $demande = demande();
+    $jour = jourDuFormulaire();
+
+    $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
+    $stmt->execute([':id' => $demande['id_bungalow']]);
+    $bungalow = $stmt->fetch();
+
+    $erreurs = Validation::refus($db, $bungalow === false ? null : $bungalow, $demande, $jour);
+
+    if (empty($erreurs)) {
+        $devis = Devis::calculer($db, $bungalow, $demande, $jour);
+        page([
+            'saisie' => $demande,
+            'resultat' => $devis,
+        ]);
+    } else {
+        page([
+            'saisie' => $demande,
+            'resultat' => ['erreurs' => $erreurs],
+        ]);
+    }
+});
 
 Flight::route('POST /annuler/@id', function (string $id) {
     $r = Annulation::annuler(Base::ouvrir(), (int) $id, jourDuFormulaire());

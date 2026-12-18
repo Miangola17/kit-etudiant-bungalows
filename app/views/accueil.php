@@ -65,22 +65,26 @@ $s = $saisie;
     <ul class="erreur">
       <?php foreach ($resultat['erreurs'] as $texte): ?><li><?= $e($texte) ?></li><?php endforeach; ?>
     </ul>
-  <?php endif; ?>
-  <?php if (!empty($resultat['lignes'])): ?>
+  <?php else: ?>
     <table>
-      <?php foreach ($resultat['lignes'] as [$libelle, $valeur]): ?>
-        <tr><td><?= $e($libelle) ?></td><td class="n"><?= is_int($valeur) ? $ar($valeur) : $e($valeur) ?></td></tr>
+      <tr><th scope="row">Nombre de nuits</th><td class="n"><?= $e($resultat['nuits']) ?></td></tr>
+      <tr><th scope="row">Sous-total</th><td class="n"><?= $ar($resultat['sous_total']) ?></td></tr>
+      <tr>
+        <th scope="row">Remise — <?= $e($resultat['remise']['type'] !== '' ? $resultat['remise']['type'] : 'aucune') ?></th>
+        <td class="n"><?= $ar($resultat['remise']['montant']) ?></td>
+      </tr>
+      <tr><th scope="row">Net après remise</th><td class="n"><?= $ar($resultat['net']) ?></td></tr>
+      <tr><th scope="row">Taxe de séjour (2 000 Ar par adulte et par nuit, 7 nuits max)</th><td class="n"><?= $ar($resultat['taxe']) ?></td></tr>
+      <tr><th scope="row">Total</th><td class="n"><?= $ar($resultat['total']) ?></td></tr>
+      <tr><th scope="row">Acompte</th><td class="n"><?= $ar($resultat['acompte']) ?></td></tr>
+    </table>
+    <h3>Détail nuit par nuit</h3>
+    <table>
+      <tr><th scope="col">Nuit</th><th class="n" scope="col">Prix</th></tr>
+      <?php foreach ($resultat['detail'] as [$nuit, $prix]): ?>
+        <tr><td><?= $e($nuit) ?></td><td class="n"><?= $ar($prix) ?></td></tr>
       <?php endforeach; ?>
     </table>
-  <?php endif; ?>
-  <?php if (!empty($resultat['detail'])): ?>
-    <details><summary>Détail nuit par nuit</summary>
-      <table>
-        <?php foreach ($resultat['detail'] as [$nuit, $prix]): ?>
-          <tr><td><?= $e($nuit) ?></td><td class="n"><?= $ar($prix) ?></td></tr>
-        <?php endforeach; ?>
-      </table>
-    </details>
   <?php endif; ?>
   <?php if (!empty($resultat['reservable'])): ?>
     <form method="post" action="/reserver" style="margin-top:12px">
