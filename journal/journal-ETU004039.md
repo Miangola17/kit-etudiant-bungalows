@@ -35,7 +35,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|
 | 1 | `c4f0d0c` | Tarif.php et Argent.php écrits en double (ce sont mes fichiers) ; arrondi au millier avec ceil() donc float | `17b5606` |
 | 2 | `f996c10` | Exemple E : remise vide affichée « aucune », il manque « (haute saison) » pour la distinguer d'une absence de remise | |
-| 3 | `fa9abb0` | `Reservation::reserver` : `beginTransaction()` au lieu de `BEGIN IMMEDIATE`, et route `/reserver` pas encore ajoutée | `b847343` |
+| 3 | `fa9abb0` | `Reservation::reserver` : `beginTransaction()` au lieu de `BEGIN IMMEDIATE`, et route `/reserver` pas encore ajoutée | |
 
 ## Étiquettes de fin de niveau posées par moi
 
