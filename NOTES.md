@@ -47,6 +47,7 @@ Pénalité = net × pourcentage, arrondie. Remboursement = max(0, versé − pé
 
 5. Le 14 juillet 2027 est en saison moyenne, le 15 juillet 2027 en haute saison. Seule la nuit d'arrivée décide (R14) : pour le 15, les seuils sont doublés (28 / 14 / 4 jours). 13 jours avant, on est donc dans la tranche 7 à 13 jours pour le 14 (30 %), mais dans la tranche 4 à 13 jours pour le 15 (70 %).
 6. Avec un `DELETE`, la gérante perdrait la trace de l'annulation : la pénalité encaissée et le remboursement dû au client, et la date d'annulation. Elle perdrait aussi l'historique du client (qui a réservé, quand, pour combien). Avec le statut `ANNULEE`, la ligne reste mais ne bloque plus le bungalow, car la disponibilité ne compte que les réservations `CONFIRMEE`.
+7. Sans verrou : A verifie la disponibilite et voit « libre »; B fait la meme verification et voit aussi « libre »; A insere; B insere; deux reservations se chevauchent. Avec BEGIN IMMEDIATE : A prend le verrou d'ecriture avant de verifier; B ne peut pas commencer sa transaction et SQLite la refuse avec SQLITE_BUSY; A insere puis fait COMMIT; si B retente, son controle voit la reservation confirmee et la refuse. Ainsi, une seule reservation est enregistree.
 
 ## Bogue le plus instructif
 
