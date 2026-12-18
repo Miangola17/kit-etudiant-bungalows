@@ -6,19 +6,19 @@ namespace Bungalows;
 use PDO;
 
 /**
- * Gestion des clients et de leur historique de séjours.
+ * Gestion des clients et de leur historique de sejours.
  */
 final class Clients
 {
     /**
-     * Compte le nombre de séjours terminés d'un client.
-     * Un séjour terminé est une réservation CONFIRMEE dont le départ est à la date du jour ou avant.
-     * L'email est comparé en ignorant les majuscules et les espaces autour.
+     * Compte le nombre de sejours termines d'un client.
+     * Un sejour termine est une reservation CONFIRMEE dont le depart est a la date du jour ou avant.
+     * L'email est compare en ignorant les majuscules et les espaces autour.
      *
-     * @param PDO $db Connexion à la base
+     * @param PDO $db Connexion a la base
      * @param string $email Email du client
-     * @param string $jour Date du jour (pour déterminer si un séjour est terminé)
-     * @return int Nombre de séjours terminés
+     * @param string $jour Date du jour (pour determiner si un sejour est termine)
+     * @return int Nombre de sejours termines
      */
     public static function sejoursTermines(PDO $db, string $email, string $jour): int
     {

@@ -9,8 +9,8 @@ namespace Bungalows;
 final class Tarif
 {
     /**
-     * Détermine si une nuit est en haute saison.
-     * Haute saison : 15 juillet au 15 septembre, et 15 décembre au 5 janvier.
+     * Determine si une nuit est en haute saison.
+     * Haute saison : 15 juillet au 15 septembre, et 15 decembre au 5 janvier.
      *
      * @param string $nuit Date de la nuit (AAAA-MM-JJ)
      * @return bool true si haute saison
@@ -25,7 +25,7 @@ final class Tarif
         if ($mois === 8) return true;
         if ($mois === 9 && $jour <= 15) return true;
 
-        // 15 décembre (12-15) au 5 janvier (01-05)
+        // 15 decembre (12-15) au 5 janvier (01-05)
         if ($mois === 12 && $jour >= 15) return true;
         if ($mois === 1 && $jour <= 5) return true;
 
@@ -33,7 +33,7 @@ final class Tarif
     }
 
     /**
-     * Détermine si une nuit est en saison moyenne.
+     * Determine si une nuit est en saison moyenne.
      * Saison moyenne : 1er mai au 14 juillet, et 16 septembre au 30 novembre.
      *
      * @param string $nuit Date de la nuit (AAAA-MM-JJ)
@@ -84,11 +84,11 @@ final class Tarif
     }
 
     /**
-     * Calcule le détail nuit par nuit d'un séjour.
+     * Calcule le detail nuit par nuit d'un sejour.
      *
      * @param int $prixBase Prix de base du bungalow
-     * @param string $arrivee Date d'arrivée
-     * @param string $depart Date de départ
+     * @param string $arrivee Date d'arrivee
+     * @param string $depart Date de depart
      * @return array Liste des paires [nuit, prix]
      */
     public static function detailNuits(int $prixBase, string $arrivee, string $depart): array
@@ -102,13 +102,13 @@ final class Tarif
     }
 
     /**
-     * Détermine le séjour minimal requis.
-     * 5 nuits si au moins une nuit entre 24 décembre et 1er janvier.
+     * Determine le sejour minimal requis.
+     * 5 nuits si au moins une nuit entre 24 decembre et 1er janvier.
      * 3 nuits si au moins une nuit en haute saison.
      * Sinon 1 nuit.
      *
-     * @param string $arrivee Date d'arrivée
-     * @param string $depart Date de départ
+     * @param string $arrivee Date d'arrivee
+     * @param string $depart Date de depart
      * @return int Nombre minimum de nuits (1, 3 ou 5)
      */
     public static function sejourMinimal(string $arrivee, string $depart): int
@@ -121,7 +121,7 @@ final class Tarif
             $mois = (int) substr($nuit, 5, 2);
             $jour = (int) substr($nuit, 8, 2);
 
-            // 24 décembre au 1er janvier (inclus)
+            // 24 decembre au 1er janvier (inclus)
             if (($mois === 12 && $jour >= 24) || ($mois === 1 && $jour <= 1)) {
                 $aNoel = true;
             }
@@ -137,9 +137,9 @@ final class Tarif
     }
 
     /**
-     * Arrondi à l'entier le plus proche (0,5 vers le haut).
+     * Arrondi a l'entier le plus proche (0,5 vers le haut).
      *
-     * @param int $valeur Valeur à arrondir
+     * @param int $valeur Valeur a arrondir
      * @param int $diviseur Diviseur
      * @return int Valeur arrondie
      */

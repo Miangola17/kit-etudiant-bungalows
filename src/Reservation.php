@@ -6,27 +6,27 @@ namespace Bungalows;
 use PDO;
 
 /**
- * Enregistrement d'une réservation avec transaction sécurisée.
+ * Enregistrement d'une reservation avec transaction securisee.
  */
 final class Reservation
 {
     /**
-     * Enregistre une réservation dans la base.
-     * Refait tous les contrôles et le calcul du devis, puis enregistre avec une transaction.
+     * Enregistre une reservation dans la base.
+     * Refait tous les controles et le calcul du devis, puis enregistre avec une transaction.
      *
-     * @param PDO $db Connexion à la base
-     * @param array $demande Données de la demande
+     * @param PDO $db Connexion a la base
+     * @param array $demande Donnees de la demande
      * @param string $jour Date du jour
-     * @return int Identifiant de la réservation créée
-     * @throws \Exception Si la réservation est refusée
+     * @return int Identifiant de la reservation creee
+     * @throws \Exception Si la reservation est refusee
      */
     public static function reserver(PDO $db, array $demande, string $jour): int
     {
-        // Démarrer une transaction avec verrou immédiat
+        // Demarrer une transaction avec verrou immediat
         $db->beginTransaction();
 
         try {
-            // Récupérer le bungalow
+            // Recuperer le bungalow
             $stmt = $db->prepare('SELECT * FROM bungalow WHERE id = :id');
             $stmt->execute([':id' => $demande['id_bungalow']]);
             $bungalow = $stmt->fetch();
@@ -35,15 +35,15 @@ final class Reservation
                 throw new \Exception('Bungalow inexistant');
             }
 
-            // Vérifier la disponibilité
+            // Verifier la disponibilite
             if (!Disponibilite::estLibre($db, $demande['id_bungalow'], $demande['arrivee'], $demande['depart'])) {
-                throw new \Exception('Bungalow occupé sur cette période');
+                throw new \Exception('Bungalow occupe sur cette periode');
             }
 
             // Calculer le devis
             $devis = Devis::calculer($db, $bungalow, $demande, $jour);
 
-            // Insérer la réservation
+            // Inserer la reservation
             $sql = 'INSERT INTO reservation 
                     (id_bungalow, nom_client, email, arrivee, depart, adultes, enfants, 
                      statut, net, taxe, verse, cree_le) 

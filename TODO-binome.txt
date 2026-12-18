@@ -42,8 +42,8 @@ Miangola
 [ ] Tester la date invalide avec curl (le champ date ne laisse pas la taper)
 
 Sandria
-[ ] Faire la fonction "le bungalow est-il libre ?" avec UNE requête SQL (pas de boucle PHP)
-[ ] Ne compter que les réservations confirmées + les périodes de fermeture
+[ x] Faire la fonction "le bungalow est-il libre ?" avec UNE requête SQL (pas de boucle PHP)
+[ x] Ne compter que les réservations confirmées + les périodes de fermeture
 [ ] Partir le 14 et arriver le 14, ce n'est pas un conflit
 [ ] Créer la route POST /devis qui affiche les erreurs ou "demande acceptable"
 [ ] Répondre aux questions 1 et 2 dans NOTES.md
