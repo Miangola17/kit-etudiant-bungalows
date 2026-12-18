@@ -7,9 +7,9 @@
 
 | Niveau | Personne A | Personne B |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Validation de la demande R1, R3, R4 (`Validation::verifier`) | Disponibilité R2 (`Disponibilite::estLibre`), route `POST /devis`, questions 1 et 2 |
+| 2 | Saisons, week-end, prix des nuits, séjour minimal R5 à R7 (`Tarif`, `Argent`), ordre des refus | Remises, taxe, acompte R8 à R12 (`Clients`, `Devis`), questions 3 et 4 |
+| 3 | Annulation R13, R14 (`Annulation`, route `POST /annuler/@id`), table des pénalités, questions 5 et 6 | Réservation sûre R9, R15 (`Reservation`, route `POST /reserver`, `concurrence.php`), question 7 |
 
 ## Architecture choisie
 
@@ -25,7 +25,15 @@ Classes creees dans `src/` et role de chacune (une ligne par classe).
 
 | Jours avant l'arrivee | Hors haute saison | Haute saison |
 |---|---|---|
-| | | |
+| 28 ou plus | 0 % | 0 % |
+| 14 à 27 | 0 % | 30 % |
+| 7 à 13 | 30 % | 70 % |
+| 4 à 6 | 70 % | 70 % |
+| 2 à 3 | 70 % | 100 % |
+| 0 ou 1, ou arrivée dépassée | 100 % | 100 % |
+
+Haute saison = la nuit d'arrivée seulement (coefficient 150) : les seuils 14 / 7 / 2 deviennent 28 / 14 / 4.
+Pénalité = net × pourcentage, arrondie. Remboursement = max(0, versé − pénalité). Reste dû = max(0, pénalité − versé).
 
 ## Reponses aux questions
 
@@ -37,6 +45,8 @@ Classes creees dans `src/` et role de chacune (une ligne par classe).
 
 4. La taxe c'est 2 000 Ar par adulte et par nuit, mais maximum 7 nuits. Dans l'exemple F, il y a 14 nuits et 2 adultes, donc 2 * 2000 * 7 = 28 000 Ar. Les 7 nuits au-dela de 7 ne sont pas comptees pour la taxe. 
 
+5. Le 14 juillet 2027 est en saison moyenne, le 15 juillet 2027 en haute saison. Seule la nuit d'arrivée décide (R14) : pour le 15, les seuils sont doublés (28 / 14 / 4 jours). 13 jours avant, on est donc dans la tranche 7 à 13 jours pour le 14 (30 %), mais dans la tranche 4 à 13 jours pour le 15 (70 %).
+6. Avec un `DELETE`, la gérante perdrait la trace de l'annulation : la pénalité encaissée et le remboursement dû au client, et la date d'annulation. Elle perdrait aussi l'historique du client (qui a réservé, quand, pour combien). Avec le statut `ANNULEE`, la ligne reste mais ne bloque plus le bungalow, car la disponibilité ne compte que les réservations `CONFIRMEE`.
 7. Sans verrou : A verifie la disponibilite et voit « libre »; B fait la meme verification et voit aussi « libre »; A insere; B insere; deux reservations se chevauchent. Avec BEGIN IMMEDIATE : A prend le verrou d'ecriture avant de verifier; B ne peut pas commencer sa transaction et SQLite la refuse avec SQLITE_BUSY; A insere puis fait COMMIT; si B retente, son controle voit la reservation confirmee et la refuse. Ainsi, une seule reservation est enregistree.
 
 ## Bogue le plus instructif

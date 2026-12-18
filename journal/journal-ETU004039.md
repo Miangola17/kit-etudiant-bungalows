@@ -19,10 +19,13 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
 | 1 | 18/12 11h45 | 1, 2, 3 | Écriture des fonctions convenues avec Sandria | `326c8f0` | Annulation Rakoto au 03/01/2027 : penalite 136 800, remb. 200 ; Vanille ven. 5/02 = 216 000 | Saison comparee sur « MM-JJ » pour passer le 31/12 |
-| 2 | 18/12 12h10 | 1 | Vérification des contrôles R1, R3, R4 | `326c8f0` | Ylang 2/1 : refus capacité ; 30 février : refus date seule | |
+| 2 | 18/12 12h05 | 1 | Vérification des contrôles R1, R3, R4 | `326c8f0` | Ylang 2/1 : refus capacite ; 30 février : refus date seule | Date invalide : return immediat, seule cette erreur affichee |
 | 3 | 18/12 12h09 | 2 | Arrondi de l'acompte au millier supérieur | `89e057f` | Acompte A : 184 000 ; F : 944 000 | Sans float : `intdiv(valeur + 999, 1000)` |
-| 4 | 18/12 13h24 | 2 | Refus « séjour trop court » (R7) | `ed906bd` | Vanille 24 → 27/12/2027 : refus ; 20 → 23/12/2027 : accepté | |
-| 5 | 18/12 13h30 | 2 | Ordre des refus : séjour minimal et occupé seulement si demande valide | | Ylang 14 → 16/07/2027 occupé : 2 refus ensemble ; 30 février : refus date seule | Marche après fusion avec la branche de Sandria |
+| 4 | 18/12 13h24 | 2 | Refus « sejour trop court » (R7) | `ed906bd` | Vanille 24 → 27/12/2027 : refus ; 20 → 23/12/2027 : accepte | Le jour du depart n'est pas une nuit : 20 → 24/12 accepte |
+| 5 | 18/12 13h39 | 2 | Ordre des refus : sejour minimal et occupe seulement si demande valide | `f89448d` | Ylang 14 → 16/07/2027 occupe : 2 refus ensemble ; 30 fevrier : refus date seule | Demande invalide : return avant sejour minimal et occupe |
+| 6 | 18/12 14h01 | 3 | Table des penalites dans NOTES.md | `806c3ed` | 13 jours avant : 30 % hors haute saison, 70 % en haute saison | Seuils ×2 si la nuit d'arrivee est en haute saison |
+| 7 | 18/12 14h05 | 3 | Verification de l'annulation (R13, R14) et de la route /annuler | `326c8f0` | Rakoto au 03/01/2027 : pénalité 136 800, remb. 200 ; Vanille août annulée le 07/08 : 100 % | UPDATE du statut en ANNULEE, jamais de DELETE |
+| 8 | 18/12 14h08 | 3 | Reponses aux questions 5 et 6 | `2dcf5fd` | Arrivee 14/07 et 15/07 annulee 13 jours avant : 30 % et 70 % | |
 
 ## Relectures croisées
 
@@ -38,6 +41,6 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Étiquette Git | Hash |
 |---|---|---|
-| 1 | `niveau-1` | |
-| 2 | `niveau-2` | |
-| 3 | `niveau-3` | |
+| 1 | `niveau-1` |  |
+| 2 | `niveau-2` |  |
+| 3 | `niveau-3` |  |
